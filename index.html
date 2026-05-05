@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+input{
+    display: block;
+    margin: 10px 0;
+    width: 400px;
+    border: 1px solid black;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 20px;
+}
+button{
+    padding: 10px 20px;
+    font-size: 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+</style>
+<body>
+    <h1>student data</h1>
+    <input id="name" placeholder="Name">
+    <input id="class" placeholder="Class">
+    <input id="age" placeholder="Age">
+    <button onclick="studentCard()">Data add</button>
+    <div id="card container"></div>
+</body>
+<script>
+function studentCard(){
+    let name = document.getElementById("name").value;
+    let classs = document.getElementById("class").value;
+    let age = document.getElementById("age").value;
+    let cardContainer = document.getElementById("card container");
+if(name=="" || classs=="" || age=="")return;
+    let card=`<div class="card">
+       < h2>${name}</h2>
+        <p>Class: ${classs}</p>
+        <p>Age: ${age}</p>
+    </div>`;
+    document.getElementById("card container").innerHTML+=card;
+    document.getElementById("name").value="";
+    document.getElementById("class").value="";
+    document.getElementById("age").value="";
+
+}
+</script>
+</html>
